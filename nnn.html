@@ -1,0 +1,628 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nocturne Coffee Roasters</title>
+<style>
+:root{
+  --bg:#05080f;
+  --bg2:#0b1630;
+  --glass:rgba(255,255,255,.06);
+  --line:rgba(160,190,255,.18);
+  --text:#e8eefc;
+  --mute:#9aa8c7;
+  --accent:#e0b27a;
+  color-scheme:dark;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#05080f}
+}
+:root[data-theme="dark"]{--bg:#05080f}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font:16px/1.6 system-ui,"Noto Sans",sans-serif;
+  overflow-x:hidden;
+}
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  background:radial-gradient(900px 500px at 15% -5%,#143a8a66,transparent),linear-gradient(var(--bg),var(--bg2) 60%,var(--bg));
+}
+h1,h2,h3,.logo{font-family:Georgia,"Noto Serif",serif;font-weight:600;line-height:1.15;margin:0}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+.glass{
+  background:var(--glass);
+  border:1px solid var(--line);
+  border-radius:20px;
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+}
+header{position:sticky;top:0;z-index:20;margin-top:12px}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px}
+.logo{font-size:1.25rem;display:flex;align-items:center;gap:8px}
+.logo i{width:12px;height:12px;border-radius:50%;background:var(--accent);box-shadow:0 0 14px var(--accent)}
+nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;color:var(--mute)}
+nav a:hover{color:var(--text)}
+.tools{display:flex;gap:8px;align-items:center}
+.btn,select,input{font:inherit;color:var(--text)}
+.btn{
+  display:inline-block;
+  padding:10px 18px;
+  border-radius:999px;
+  font-weight:600;
+  border:1px solid var(--line);
+  cursor:pointer;
+  background:var(--glass);
+}
+.btn.primary{background:var(--accent);color:#1a1206;border-color:transparent}
+.btn:hover{filter:brightness(1.12)}
+select,input:not([type=color]):not([type=file]){
+  background:#0d1a38;
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:8px;
+  width:100%;
+}
+.tools select{width:auto;padding:8px 6px}
+.herobox{position:relative;border-radius:28px;overflow:hidden;margin-top:18px;border:1px solid var(--line)}
+.herobox canvas,.herobox video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#bgv{display:none}
+.herobox::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#05080fcc,#05080f55)}
+.hero{position:relative;z-index:1;padding:110px 36px 90px}
+.hero h1{font-size:clamp(2.4rem,7vw,4.6rem);letter-spacing:-.02em;max-width:14ch}
+.hero p{color:#c3cee8;max-width:46ch;font-size:1.1rem;margin:20px 0 30px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+section{padding:56px 0}
+h2{font-size:clamp(1.8rem,4.5vw,2.6rem);margin-bottom:24px}
+.menu,.dense{display:grid;gap:16px}
+.menu{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.item{padding:22px}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:6px}
+.price{color:var(--accent);font-weight:700}
+.item p{margin:0;color:var(--mute);font-size:.95rem}
+.live{display:grid;grid-template-columns:1.4fr 1fr;gap:18px;padding:18px;align-items:center}
+.vid{position:relative;aspect-ratio:16/9;background:#02050c;border-radius:14px;overflow:hidden}
+.vid video{width:100%;height:100%;object-fit:cover}
+.badge{position:absolute;top:10px;left:10px;font-size:.8rem;padding:3px 10px;border-radius:99px;background:#0009}
+.badge.on{background:#c0262d}
+.live p{color:var(--mute);margin:0 0 16px}
+#st{display:block;margin-top:12px;font-size:.85rem;color:var(--mute)}
+.dense{grid-template-columns:repeat(4,1fr);grid-auto-rows:120px;gap:10px}
+.dense svg{width:100%;height:100%;border-radius:14px;display:block}
+.dense .w2{grid-column:span 2}
+footer{padding:20px 0 40px;text-align:center;color:var(--mute);font-size:.9rem}
+#adm{
+  position:fixed;
+  top:0;
+  right:0;
+  bottom:0;
+  width:min(340px,100%);
+  z-index:40;
+  padding:calc(20px + env(safe-area-inset-top,0px)) 20px 20px;
+  border-radius:20px 0 0 20px;
+  background:rgba(8,14,32,.92);
+  transform:translateX(105%);
+  transition:transform .25s;
+  overflow:auto;
+}
+#adm.open{transform:none}
+#adm h2{font-size:1.5rem;margin-bottom:12px}
+#adm label{display:block;margin:12px 0;font-size:.9rem;color:var(--mute)}
+#adm label>*:last-child{margin-top:4px}
+#adm input[type=color]{width:100%;height:36px;background:none;border:1px solid var(--line);border-radius:10px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.card{padding:22px}
+.card h3{margin-bottom:12px}
+.card label{display:block;margin:10px 0;font-size:.9rem;color:var(--mute)}
+.slots{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.slot{
+  padding:7px 12px;
+  border-radius:999px;
+  border:1px solid var(--line);
+  background:var(--glass);
+  color:var(--text);
+  font:inherit;
+  cursor:pointer;
+}
+.slot[aria-pressed=true]{background:var(--accent);color:#1a1206}
+.slot:disabled{opacity:.35;cursor:not-allowed;text-decoration:line-through}
+.bar{height:10px;border-radius:99px;background:#ffffff14;overflow:hidden;margin:12px 0}
+.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .4s}
+.msg{margin-top:10px;font-size:.9rem;color:var(--mute);min-height:1.4em}
+#chat{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:30}
+#cb{width:54px;height:54px;border-radius:50%;padding:0;font-size:1.4rem}
+#cw{
+  display:none;
+  position:absolute;
+  right:0;
+  bottom:64px;
+  width:min(340px,calc(100vw - 32px));
+  background:rgba(8,14,32,.95);
+  padding:14px;
+}
+#cw.open{display:block}
+#cl{height:240px;overflow:auto;display:flex;flex-direction:column;gap:8px;margin-bottom:10px;font-size:.92rem}
+#cl div{padding:8px 12px;border-radius:14px;max-width:85%;background:var(--glass)}
+#cl .me{align-self:flex-end;background:var(--accent);color:#1a1206}
+#cf{display:flex;gap:6px}
+#cf .btn{padding:8px 14px}
+.tools #cu{padding:8px 4px}
+@media (max-width:520px){.logo .brand{display:none}}
+@media (max-width:780px){
+  nav ul{display:none}
+  .live{grid-template-columns:1fr}
+  .dense{grid-template-columns:repeat(2,1fr)}
+  .hero{padding:70px 22px 60px}
+  .tools .primary{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  #adm{transition:none}
+}
+</style>
+<style id="fx">
+@keyframes rise{
+  from{opacity:0;transform:translateY(26px) scale(.98);filter:blur(6px)}
+  to{opacity:1;transform:none;filter:none}
+}
+.hero h1{animation:rise 1s cubic-bezier(.2,.7,.2,1) both}
+.hero p{animation:rise 1s .15s cubic-bezier(.2,.7,.2,1) both}
+.hero .cta{animation:rise 1s .3s cubic-bezier(.2,.7,.2,1) both}
+.rv{opacity:0;transform:translateY(34px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.item,.dense svg{transition:transform .25s ease-out,box-shadow .25s;will-change:transform}
+.item:hover{box-shadow:0 18px 40px -18px #000c,inset 0 0 0 1px var(--accent)}
+.btn{transition:transform .2s,filter .2s}
+.btn:hover{transform:translateY(-2px)}
+.hero{perspective:900px}
+.bean3d{
+  position:absolute;
+  right:7%;
+  top:50%;
+  width:min(260px,30vw);
+  margin-top:-150px;
+  z-index:-1;
+  pointer-events:none;
+  transition:transform .15s ease-out;
+  transform-style:preserve-3d;
+}
+.bf{animation:float 6s ease-in-out infinite;transform-style:preserve-3d}
+.bf svg{
+  display:block;
+  width:100%;
+  filter:drop-shadow(0 30px 40px #000a);
+  animation:rock 9s ease-in-out infinite;
+}
+@keyframes float{50%{transform:translateY(-16px)}}
+@keyframes rock{
+  0%,100%{transform:rotateY(-38deg) rotateZ(18deg)}
+  50%{transform:rotateY(38deg) rotateZ(18deg)}
+}
+#cw.open{animation:pop .25s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.96)}}
+@media (max-width:780px){.bean3d{display:none}}
+@media (prefers-reduced-motion:reduce){
+  .hero h1,.hero p,.hero .cta,.bf,.bf svg,#cw.open{animation:none}
+  .rv{opacity:1;transform:none;transition:none}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="glass nav">
+      <a class="logo" href="#top"><i></i><span class="brand"></span></a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="#menu" data-i="menu"></a></li>
+          <li><a href="#live" data-i="live"></a></li>
+          <li><a href="#gallery" data-i="gallery"></a></li>
+        </ul>
+      </nav>
+      <div class="tools">
+        <select id="lg" aria-label="Language"></select>
+        <select id="cu" aria-label="Currency"></select>
+        <button class="btn" id="ab" data-i="admin"></button>
+        <a class="btn primary" href="#menu" data-i="order"></a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="top" class="wrap">
+  <div class="herobox">
+    <canvas id="bg"></canvas>
+    <video id="bgv" muted loop playsinline autoplay></video>
+    <div class="hero">
+      <div class="bean3d" aria-hidden="true">
+        <div class="bf">
+          <svg viewBox="0 0 200 260" fill="none">
+            <defs>
+              <radialGradient id="bg-bean" cx="35%" cy="30%" r="70%">
+                <stop offset="0%" stop-color="#8b5a2b"/>
+                <stop offset="55%" stop-color="#4a2c11"/>
+                <stop offset="100%" stop-color="#1f1106"/>
+              </radialGradient>
+            </defs>
+            <ellipse cx="100" cy="130" rx="74" ry="108" fill="url(#bg-bean)" stroke="#e0b27a44" stroke-width="2"/>
+            <path d="M102 26 C80 78, 122 182, 98 234" stroke="#180c04" stroke-width="8" stroke-linecap="round"/>
+            <path d="M105 26 C83 78, 125 182, 101 234" stroke="#e0b27a33" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+      <h1 data-i="h1"></h1>
+      <p data-i="sub"></p>
+      <div class="cta">
+        <a class="btn primary" href="#menu" data-i="order"></a>
+        <a class="btn" href="#menu" data-i="browse"></a>
+      </div>
+    </div>
+  </div>
+
+  <section id="menu" class="rv">
+    <h2 data-i="menu_t"></h2>
+    <div class="menu" id="mg"></div>
+  </section>
+
+  <section id="live" class="rv">
+    <h2 data-i="live_t"></h2>
+    <div class="glass live">
+      <div class="vid">
+        <video id="feed" autoplay muted playsinline></video>
+        <span class="badge" id="bd">OFFLINE</span>
+      </div>
+      <div>
+        <p data-i="live_s"></p>
+        <button class="btn primary" id="go" data-i="start"></button>
+        <span id="st" role="status"></span>
+      </div>
+    </div>
+  </section>
+
+  <section id="reserve" class="rv">
+    <h2 data-i="res_t"></h2>
+    <div class="grid2">
+      <div class="glass card">
+        <h3 data-i="res_h"></h3>
+        <label><span data-i="date"></span><input id="rd" type="date"></label>
+        <label><span data-i="guests"></span><select id="rg"></select></label>
+        <div class="slots" id="rs2" role="group"></div>
+        <button class="btn primary" id="rb" data-i="book"></button>
+        <div class="msg" id="rmsg" role="status"></div>
+      </div>
+      <div class="glass card">
+        <h3 data-i="loy_t"></h3>
+        <label><span data-i="email"></span><input id="le" type="email" placeholder="name@example.com"></label>
+        <div><b id="lp">0</b> <span data-i="pts"></span> · <span id="lt"></span></div>
+        <div class="bar"><i id="lb"></i></div>
+        <button class="btn" id="lo" data-i="earn"></button>
+        <div class="msg" id="lm" role="status"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="gallery" class="rv">
+    <h2 data-i="gal_t"></h2>
+    <div class="dense" id="gal"></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© 2026 <span class="brand"></span></div>
+</footer>
+
+<div id="chat">
+  <div id="cw" class="glass" role="dialog" aria-label="Chat">
+    <div id="cl" aria-live="polite"></div>
+    <form id="cf">
+      <input id="ci" autocomplete="off">
+      <button class="btn primary">➤</button>
+    </form>
+  </div>
+  <button class="btn primary" id="cb" aria-label="Chat">💬</button>
+</div>
+
+<aside id="adm" class="glass" aria-label="Admin">
+  <h2 data-i="admin"></h2>
+  <label><span data-i="tenant"></span><select id="ten"><option value="t1">Portland</option><option value="t2">Tashkent</option><option value="t3">Shanghai</option></select></label>
+  <label><span data-i="name"></span><input id="nm" maxlength="40"></label>
+  <label><span data-i="accent"></span><input id="ac" type="color"></label>
+  <label><span data-i="dlang"></span><select id="dl"></select></label>
+  <label><span data-i="bgv"></span><input id="vf" type="file" accept="video/*"></label>
+  <h3 data-i="prices"></h3>
+  <div id="pr"></div>
+  <button class="btn" id="rs" data-i="reset" style="margin-top:14px"></button>
+</aside>
+
+<script>
+const L={
+  en:{menu:"Menu",live:"Live",gallery:"Gallery",order:"Order now",admin:"Admin",h1:"Coffee for the quiet hours",sub:"Small-batch beans, roasted weekly and pulled by baristas who care about every shot.",browse:"Browse the menu",menu_t:"Popular pours",live_t:"Live from the bar",live_s:"A WebRTC feed from the cafe. Start your camera to test the pipeline.",start:"Start feed",stop:"Stop feed",gal_t:"Inside the roastery",tenant:"Cafe",name:"Brand name",accent:"Accent color",dlang:"Default language",bgv:"Hero video",prices:"Menu prices",reset:"Reset",d1:"Dense double shot, dark chocolate notes.",d2:"Silky milk over a ristretto.",d3:"Espresso, milk and cardamom.",d4:"Twelve-hour cold brew and tonic.",res_t:"Reserve a table",res_h:"Live availability",date:"Date",guests:"Guests",book:"Book table",ok:"Table booked for",pick:"Pick a time first.",loy_t:"Nocturne Rewards",email:"Email",pts:"points",earn:"Add a $10 order",tr:"Bronze|Silver|Gold",need:"Enter a valid email first.",ch_ph:"Ask a question…",ch_hi:"Hi! Ask me about hours, location, menu, reservations, rewards or currencies.",a_hours:"We’re open daily 8:00–22:00.",a_loc:"Find us at 128 Harbor Street.",a_res:"Use the reservation card: pick a date, guests and a free time.",a_loy:"Earn 1 point per $1 spent and 20 points per reservation. Silver at 100, Gold at 300.",a_cur:"Use the currency selector in the header. Rates here are demo values.",a_no:"I can help with hours, location, menu, reservations, rewards and currencies."},
+  ru:{menu:"Меню",live:"Эфир",gallery:"Галерея",order:"Заказать",admin:"Админ",h1:"Кофе для тихих часов",sub:"Зёрна малых партий, обжарка раз в неделю и бариста, которые заботятся о каждом шоте.",browse:"Смотреть меню",menu_t:"Популярные напитки",live_t:"Прямой эфир с бара",live_s:"WebRTC-трансляция из кофейни. Включите камеру, чтобы проверить канал.",start:"Начать трансляцию",stop:"Остановить",gal_t:"Внутри обжарочной",tenant:"Кофейня",name:"Название бренда",accent:"Акцентный цвет",dlang:"Язык по умолчанию",bgv:"Видео фона",prices:"Цены меню",reset:"Сбросить",d1:"Плотный двойной шот с нотами тёмного шоколада.",d2:"Шелковистое молоко и ристретто.",d3:"Эспрессо, молоко и кардамон.",d4:"Колд брю 12 часов с тоником.",res_t:"Бронь столика",res_h:"Свободные места сейчас",date:"Дата",guests:"Гостей",book:"Забронировать",ok:"Столик забронирован на",pick:"Сначала выберите время.",loy_t:"Программа лояльности",email:"Эл. почта",pts:"баллов",earn:"Добавить заказ на $10",tr:"Бронза|Серебро|Золото",need:"Сначала введите почту.",ch_ph:"Задайте вопрос…",ch_hi:"Здравствуйте! Спросите про часы работы, адрес, меню, бронь, бонусы или валюты.",a_hours:"Мы работаем ежедневно с 8:00 до 22:00.",a_loc:"Мы по адресу: 128 Harbor Street.",a_res:"Выберите в карточке брони дату, число гостей и свободное время.",a_loy:"1 балл за каждый $1 и 20 баллов за бронь. Серебро — от 100, Золото — от 300.",a_cur:"Выберите валюту в шапке сайта. Курсы здесь демонстрационные.",a_no:"Я отвечу про часы работы, адрес, меню, бронь, бонусы и валюты."},
+  uz:{menu:"Menyu",live:"Jonli",gallery:"Galereya",order:"Buyurtma berish",admin:"Admin",h1:"Sokin soatlar uchun qahva",sub:"Kichik partiyadagi donlar har hafta qovuriladi, baristalar har bir shotga e’tibor beradi.",browse:"Menyuni ko‘rish",menu_t:"Mashhur ichimliklar",live_t:"Bardan jonli efir",live_s:"Qahvaxonadan WebRTC efiri. Kanalni sinash uchun kamerani yoqing.",start:"Efirni boshlash",stop:"To‘xtatish",gal_t:"Qovurish xonasi ichida",tenant:"Qahvaxona",name:"Brend nomi",accent:"Urg‘u rangi",dlang:"Standart til",bgv:"Fon videosi",prices:"Menyu narxlari",reset:"Tiklash",d1:"Quyuq qo‘sh shot, shokolad ohanglari.",d2:"Ristretto ustida ipakdek sut.",d3:"Espresso, sut va kardamon.",d4:"O‘n ikki soatlik kold bryu va tonik.",res_t:"Stol band qilish",res_h:"Bo‘sh joylar hozir",date:"Sana",guests:"Mehmonlar",book:"Band qilish",ok:"Stol band qilindi:",pick:"Avval vaqtni tanlang.",loy_t:"Sodiqlik dasturi",email:"Email",pts:"ball",earn:"$10 buyurtma qo‘shish",tr:"Bronza|Kumush|Oltin",need:"Avval emailni kiriting.",ch_ph:"Savol bering…",ch_hi:"Salom! Ish vaqti, manzil, menyu, band qilish, ballar yoki valyutalar haqida so‘rang.",a_hours:"Biz har kuni 8:00–22:00 ishlaymiz.",a_loc:"Manzil: 128 Harbor Street.",a_res:"Band qilish kartasida sana, mehmonlar soni va bo‘sh vaqtni tanlang.",a_loy:"Har $1 uchun 1 ball, har band qilish uchun 20 ball. 100 ballda Kumush, 300 ballda Oltin.",a_cur:"Valyutani sarlavhadagi tanlagichdan tanlang. Kurslar demo qiymatlar.",a_no:"Ish vaqti, manzil, menyu, band qilish, ballar va valyutalar bo‘yicha yordam beraman."},
+  tg:{menu:"Меню",live:"Мустақим",gallery:"Галерея",order:"Фармоиш додан",admin:"Админ",h1:"Қаҳва барои соатҳои ором",sub:"Донаҳои партияҳои хурд ҳар ҳафта бирён мешаванд, бариста ба ҳар шот ғамхорӣ мекунад.",browse:"Дидани меню",menu_t:"Нӯшокиҳои машҳур",live_t:"Пахши мустақим аз бар",live_s:"Пахши WebRTC аз қаҳвахона. Барои санҷиш камераро фаъол кунед.",start:"Оғози пахш",stop:"Қатъ",gal_t:"Дар дохили бирёнхона",tenant:"Қаҳвахона",name:"Номи бренд",accent:"Ранги асосӣ",dlang:"Забони пешфарз",bgv:"Видеои замина",prices:"Нархҳои меню",reset:"Аз нав",d1:"Шоти дукаратаи ғализ бо ранги шоколади торик.",d2:"Шири абрешимин болои ристретто.",d3:"Эспрессо, шир ва ҳелбуо.",d4:"Колд брю ва тоник, дувоздаҳ соат.",res_t:"Банд кардани миз",res_h:"Ҷойҳои холӣ ҳозир",date:"Сана",guests:"Меҳмонон",book:"Банд кардан",ok:"Миз банд шуд:",pick:"Аввал вақтро интихоб кунед.",loy_t:"Барномаи садоқат",email:"Почтаи электронӣ",pts:"хол",earn:"Илова кардани фармоиши $10",tr:"Биринҷӣ|Нуқра|Тилло",need:"Аввал почтаро ворид кунед.",ch_ph:"Савол диҳед…",ch_hi:"Салом! Дар бораи вақти кор, нишонӣ, меню, банд кардан, холҳо ё асъорҳо пурсед.",a_hours:"Мо ҳар рӯз аз 8:00 то 22:00 кор мекунем.",a_loc:"Нишонӣ: 128 Harbor Street.",a_res:"Дар корти банд кардан сана, шумораи меҳмонон ва вақти холиро интихоб кунед.",a_loy:"Барои ҳар $1 як хол ва барои ҳар банд 20 хол. Аз 100 Нуқра, аз 300 Тилло.",a_cur:"Асъорро дар сарлавҳа интихоб кунед. Нархҳо намоишианд.",a_no:"Дар бораи вақти кор, нишонӣ, меню, банд кардан, холҳо ва асъорҳо кӯмак мекунам."},
+  zh:{menu:"菜单",live:"直播",gallery:"图库",order:"立即下单",admin:"管理",h1:"静谧时光的咖啡",sub:"小批量咖啡豆每周烘焙，咖啡师用心对待每一杯。",browse:"查看菜单",menu_t:"热门饮品",live_t:"吧台直播",live_s:"来自咖啡馆的 WebRTC 直播。开启摄像头测试链路。",start:"开始直播",stop:"停止直播",gal_t:"烘焙坊内部",tenant:"门店",name:"品牌名称",accent:"主题色",dlang:"默认语言",bgv:"背景视频",prices:"菜单价格",reset:"重置",d1:"浓郁双份，带黑巧克力风味。",d2:"丝滑牛奶配浓缩。",d3:"浓缩咖啡、牛奶与小豆蔻。",d4:"十二小时冷萃加汤力水。",res_t:"预订餐桌",res_h:"实时空位",date:"日期",guests:"人数",book:"预订",ok:"已预订：",pick:"请先选择时间。",loy_t:"会员积分",email:"邮箱",pts:"积分",earn:"添加 $10 订单",tr:"铜卡|银卡|金卡",need:"请先输入邮箱。",ch_ph:"请输入问题…",ch_hi:"你好！可以问我营业时间、地址、菜单、预订、积分或货币。",a_hours:"我们每天 8:00–22:00 营业。",a_loc:"地址：128 Harbor Street。",a_res:"在预订卡片中选择日期、人数和空闲时间。",a_loy:"每消费 $1 得 1 分，每次预订得 20 分。100 分升银卡，300 分升金卡。",a_cur:"请在页眉选择货币。此处汇率为演示数据。",a_no:"我可以回答营业时间、地址、菜单、预订、积分和货币问题。"}
+};
+
+const NAMES={en:"English",ru:"Русский",uz:"Oʻzbekcha",tg:"Тоҷикӣ",zh:"中文"};
+const DEF={en:"USD",ru:"RUB",uz:"UZS",tg:"TJS",zh:"CNY"};
+const RATES={USD:1,RUB:95,UZS:12800,TJS:10.9,CNY:7.2};
+const T={
+  t1:{name:"Nocturne Portland",lang:"en",accent:"#e0b27a",prices:[3.5,4.75,5.25,5]},
+  t2:{name:"Nocturne Tashkent",lang:"uz",accent:"#6fd3c0",prices:[3,4.25,4.75,4.5]},
+  t3:{name:"Nocturne Shanghai",lang:"zh",accent:"#ff8fa3",prices:[3.8,5,5.5,5.2]}
+};
+const ITEMS=["Midnight Espresso","Velvet Flat White","Cardamom Latte","Cold Brew Tonic"];
+const TIMES=["18:00","19:00","20:00","21:00"];
+const TAKEN=["19:00"];
+
+const $=s=>document.querySelector(s);
+const $$=s=>document.querySelectorAll(s);
+const store={
+  get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},
+  set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},
+  del(k){try{localStorage.removeItem(k)}catch(e){}}
+};
+
+let tid="t1",lang="en",cur="USD",S,stream=null,pickedSlot=null;
+
+const opts=Object.entries(NAMES).map(([k,v])=>`<option value="${k}">${v}</option>`).join("");
+$("#lg").innerHTML=opts;
+$("#dl").innerHTML=opts;
+$("#cu").innerHTML=Object.keys(RATES).map(c=>`<option value="${c}">${c}</option>`).join("");
+$("#rg").innerHTML=[1,2,3,4,5,6].map(n=>`<option value="${n}">${n}</option>`).join("");
+$("#rd").valueAsDate=new Date();
+
+function fmt(usd){
+  const val=usd*(RATES[cur]||1);
+  if(cur==="UZS")return Math.round(val).toLocaleString()+" UZS";
+  return `${cur} ${val.toFixed(2)}`;
+}
+
+function renderMenu(){
+  const d=L[lang];
+  $("#mg").innerHTML=ITEMS.map((n,i)=>`<article class="glass item"><div class="row"><h3>${n}</h3><span class="price">${fmt(S.prices[i])}</span></div><p>${d["d"+(i+1)]}</p></article>`).join("");
+}
+
+function slots(){
+  pickedSlot=null;
+  $("#rs2").innerHTML=TIMES.map(t=>{
+    const busy=TAKEN.includes(t);
+    return `<button type="button" class="slot" aria-pressed="false" ${busy?"disabled":""} data-t="${t}">${t}</button>`;
+  }).join("");
+  $$("#rs2 .slot:not(:disabled)").forEach(b=>{
+    b.onclick=()=>{
+      $$("#rs2 .slot").forEach(x=>x.setAttribute("aria-pressed","false"));
+      b.setAttribute("aria-pressed","true");
+      pickedSlot=b.dataset.t;
+    };
+  });
+}
+
+function getPts(email){
+  const db=store.get("nct:pts")||{};
+  return db[email.toLowerCase()]||0;
+}
+
+function addPts(email,n){
+  const k=email.toLowerCase();
+  const db=store.get("nct:pts")||{};
+  db[k]=(db[k]||0)+n;
+  store.set("nct:pts",db);
+  return db[k];
+}
+
+function loy(){
+  const d=L[lang];
+  const tiers=d.tr.split("|");
+  const email=$("#le").value.trim();
+  const pts=email?getPts(email):0;
+  const tier=pts>=300?tiers[2]:pts>=100?tiers[1]:tiers[0];
+  $("#lp").textContent=pts;
+  $("#lt").textContent=tier;
+  $("#lb").style.width=Math.min(100,(pts/300)*100)+"%";
+}
+
+function setBtn(){
+  const d=L[lang];
+  $("#go").textContent=stream?d.stop:d.start;
+  $("#bd").textContent=stream?"LIVE":"OFFLINE";
+  $("#bd").classList.toggle("on",Boolean(stream));
+}
+
+function renderGallery(){
+  $("#gal").innerHTML=`
+    <svg class="w2" viewBox="0 0 400 160"><rect width="400" height="160" fill="#101c38"/><circle cx="110" cy="80" r="46" fill="#e0b27a33"/><rect x="190" y="45" width="150" height="70" rx="12" fill="#ffffff12"/></svg>
+    <svg viewBox="0 0 200 160"><rect width="200" height="160" fill="#0d172e"/><circle cx="100" cy="80" r="42" stroke="#e0b27a" stroke-width="4" fill="none"/></svg>
+    <svg viewBox="0 0 200 160"><rect width="200" height="160" fill="#122142"/><rect x="45" y="40" width="110" height="80" rx="14" fill="#e0b27a44"/></svg>
+  `;
+}
+
+function load(id){
+  tid=id;
+  S=Object.assign({},T[id],store.get("nct:"+id)||{});
+  S.prices=S.prices.slice();
+  lang=S.lang;
+  cur=DEF[lang]||"USD";
+  render();
+}
+
+function save(){store.set("nct:"+tid,S)}
+
+function render(){
+  const d=L[lang];
+  document.documentElement.lang=lang;
+  $$("[data-i]").forEach(e=>{if(d[e.dataset.i]!=null)e.textContent=d[e.dataset.i]});
+  $$(".brand").forEach(e=>e.textContent=S.name);
+  document.title=S.name;
+  document.documentElement.style.setProperty("--accent",S.accent);
+  renderMenu();
+  $("#cu").value=cur;
+  $("#ci").placeholder=d.ch_ph;
+  slots();
+  loy();
+  renderGallery();
+  $("#lg").value=lang;
+  $("#dl").value=S.lang;
+  $("#ten").value=tid;
+  $("#nm").value=S.name;
+  $("#ac").value=S.accent;
+  $("#pr").innerHTML=ITEMS.map((n,i)=>`<label>${n}<input type="number" step=".25" min="0" data-p="${i}" value="${S.prices[i]}"></label>`).join("");
+  setBtn();
+}
+
+$("#lg").onchange=e=>{lang=e.target.value;cur=DEF[lang]||cur;render()};
+$("#cu").onchange=e=>{cur=e.target.value;renderMenu()};
+$("#ten").onchange=e=>load(e.target.value);
+$("#nm").oninput=e=>{S.name=e.target.value||T[tid].name;save();$$(".brand").forEach(x=>x.textContent=S.name);document.title=S.name};
+$("#ac").oninput=e=>{S.accent=e.target.value;save();document.documentElement.style.setProperty("--accent",S.accent)};
+$("#dl").onchange=e=>{S.lang=lang=e.target.value;save();render()};
+$("#pr").oninput=e=>{
+  const i=e.target.dataset.p;
+  if(i==null)return;
+  S.prices[i]=Math.max(0,+e.target.value||0);
+  save();
+  renderMenu();
+};
+$("#rs").onclick=()=>{store.del("nct:"+tid);load(tid)};
+$("#ab").onclick=()=>$("#adm").classList.toggle("open");
+document.addEventListener("keydown",e=>{if(e.key==="Escape")$("#adm").classList.remove("open")});
+$("#vf").onchange=e=>{
+  const f=e.target.files[0];
+  if(!f)return;
+  const v=$("#bgv");
+  v.src=URL.createObjectURL(f);
+  v.style.display="block";
+  v.play().catch(()=>{});
+};
+
+$("#go").onclick=async()=>{
+  if(stream){
+    stream.getTracks().forEach(t=>t.stop());
+    stream=null;
+    $("#feed").srcObject=null;
+    $("#st").textContent="";
+    setBtn();
+    return;
+  }
+  try{
+    stream=await navigator.mediaDevices.getUserMedia({video:true,audio:false});
+    $("#feed").srcObject=stream;
+    $("#st").textContent="Camera active";
+    setBtn();
+  }catch(err){
+    $("#st").textContent=err.message||"Camera unavailable";
+  }
+};
+
+$("#rb").onclick=()=>{
+  const d=L[lang];
+  if(!pickedSlot){$("#rmsg").textContent=d.pick;return}
+  const g=$("#rg").value;
+  const dt=$("#rd").value;
+  $("#rmsg").textContent=`${d.ok} ${dt} · ${pickedSlot} (${g})`;
+  const email=$("#le").value.trim();
+  if(email){addPts(email,20);loy()}
+};
+
+$("#le").oninput=loy;
+$("#lo").onclick=()=>{
+  const d=L[lang];
+  const email=$("#le").value.trim();
+  if(!email){$("#lm").textContent=d.need;return}
+  addPts(email,10);
+  loy();
+  $("#lm").textContent="+10 "+d.pts;
+};
+
+$("#cb").onclick=()=>$("#cw").classList.toggle("open");
+function addMsg(txt,me=false){
+  const el=document.createElement("div");
+  if(me)el.className="me";
+  el.textContent=txt;
+  $("#cl").appendChild(el);
+  $("#cl").scrollTop=$("#cl").scrollHeight;
+}
+addMsg(L.en.ch_hi,false);
+
+$("#cf").onsubmit=e=>{
+  e.preventDefault();
+  const q=$("#ci").value.trim();
+  if(!q)return;
+  addMsg(q,true);
+  $("#ci").value="";
+  const d=L[lang];
+  const s=q.toLowerCase();
+  let ans=d.a_no;
+  if(/hour|time|open|соат|иш|вақт|营业|时间/.test(s))ans=d.a_hours;
+  else if(/where|loc|addr|manzil|адрес|нишонӣ|地址/.test(s))ans=d.a_loc;
+  else if(/book|res|table|band|брон|预订/.test(s))ans=d.a_res;
+  else if(/point|loy|reward|ball|бонус|хол|积分/.test(s))ans=d.a_loy;
+  else if(/cur|usd|uzs|rub|valyut|валют|асъор|货币/.test(s))ans=d.a_cur;
+  setTimeout(()=>addMsg(ans,false),200);
+};
+
+/* Scroll Reveal & 3D Bean Parallax */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add("in")}),{threshold:.12});
+$$(".rv").forEach(el=>io.observe(el));
+
+const bean=$(".bean3d");
+const herobox=$(".herobox");
+if(bean&&herobox){
+  herobox.addEventListener("mousemove",e=>{
+    const r=herobox.getBoundingClientRect();
+    const x=((e.clientX-r.left)/r.width-.5)*24;
+    const y=((e.clientY-r.top)/r.height-.5)*-24;
+    bean.style.transform=`rotateY(${x}deg) rotateX(${y}deg)`;
+  });
+  herobox.addEventListener("mouseleave",()=>{bean.style.transform=""});
+}
+
+/* Animated hero background */
+const cv=$("#bg"),cx=cv.getContext("2d"),rm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const P=[...Array(26)].map((_,i)=>({
+  x:Math.random(),
+  y:Math.random(),
+  r:70+Math.random()*130,
+  s:.0002+Math.random()*.0004,
+  h:i%3?215:32
+}));
+let W=0,H=0;
+function size(){
+  W=cv.width=cv.offsetWidth||300;
+  H=cv.height=cv.offsetHeight||200;
+}
+function draw(t){
+  cx.clearRect(0,0,W,H);
+  for(const p of P){
+    const x=(p.x+Math.sin(t*p.s+p.r)*.1)*W;
+    const y=(p.y+Math.cos(t*p.s*1.2+p.r)*.1)*H;
+    const g=cx.createRadialGradient(x,y,4,x,y,p.r);
+    g.addColorStop(0,`hsla(${p.h},75%,60%,.18)`);
+    g.addColorStop(1,`hsla(${p.h},75%,60%,0)`);
+    cx.fillStyle=g;
+    cx.beginPath();
+    cx.arc(x,y,p.r,0,Math.PI*2);
+    cx.fill();
+  }
+  if(!rm)requestAnimationFrame(draw);
+}
+window.addEventListener("resize",size);
+size();
+draw(0);
+load("t1");
+</script>
+</body>
+</html>
